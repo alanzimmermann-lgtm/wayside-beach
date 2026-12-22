@@ -276,6 +276,23 @@ html{scroll-behavior:auto}
 .anim .rv,.anim .hero h1 .w,.anim .facts>div{opacity:1!important;transform:none!important;filter:none!important}
 .anim .bar i{transform:none}
 .walker{left:calc(50% - var(--w)/2)}}
+
+.fhero{position:relative;min-height:clamp(560px,calc(100svh - 64px),940px);display:flex;align-items:flex-end;overflow:hidden;color:#fff;isolation:isolate}
+.fhero .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;z-index:-2;animation:zoom 30s ease-in-out infinite alternate}
+.fhero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,26,48,.38) 0%,rgba(14,26,48,0) 26%,rgba(14,26,48,0) 42%,rgba(14,26,48,.55) 72%,rgba(14,26,48,.82) 100%),linear-gradient(90deg,rgba(14,26,48,.45) 0%,rgba(14,26,48,0) 60%)}
+.fin{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(64px,10vh,110px)}
+.fhero .hero{display:block;max-width:720px}
+.fhero .hero .k{color:#f1d58e;letter-spacing:.04em}
+.fhero h1{color:#fff;text-shadow:0 2px 24px rgba(10,20,40,.35)}
+.fhero .hero p{color:rgba(255,255,255,.9);max-width:600px;text-shadow:0 1px 12px rgba(10,20,40,.4)}
+.btn.light{border-color:rgba(255,255,255,.85);color:#fff;background:rgba(255,255,255,.08);backdrop-filter:blur(4px)}
+.btn.light:hover{background:#fff;color:var(--navy)}
+.scue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.75);border-radius:14px}
+.scue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:scue 1.8s ease-in-out infinite}
+@keyframes scue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.band.dogs{padding-top:clamp(28px,5vw,56px)}
+@media(max-width:600px){.fhero{min-height:clamp(540px,calc(100svh - 110px),760px)}.fhero .fbg{object-position:30% 100%}.fhero::before{background:linear-gradient(180deg,rgba(14,26,48,.25) 0%,rgba(14,26,48,0) 18%,rgba(14,26,48,.35) 45%,rgba(14,26,48,.85) 100%)}.fin{padding-bottom:76px}.fhero .hero p{font-size:16px}.scue{display:none}}
+@media(prefers-reduced-motion:reduce){.fhero .fbg,.scue span{animation:none}}
 </style>
 <script>document.documentElement.classList.add("anim")</script>
 </head>
@@ -296,20 +313,21 @@ html{scroll-behavior:auto}
 <button id="lang" type="button" aria-label="Sprache wechseln / switch language">EN</button>
 </div></nav>
 
-<header class="band" id="top"><div class="in">
-<div class="hero">
-<div>
+<header class="fhero" id="top">
+<img class="fbg" src="img/hero-xl.webp" srcset="img/hero-m.webp 1200w, img/hero-xl.webp 2047w" sizes="100vw" alt="Wayside Beach: weiße Apartmenthäuser im Swahili-Stil rund um den Lagunenpool / white Swahili-style apartment houses around the lagoon pool" width="2047" height="1238" fetchpriority="high">
+<div class="fin"><div class="hero">
 <div class="k">Diani Beach · Kenya</div>
 <h1><span lang="de">Acht Apartments am Lagunenpool, drei Minuten vom Strand</span><span lang="en">Eight apartments by a lagoon pool, three minutes from the beach</span></h1>
 <p lang="de">Weiße Häuser im Swahili-Stil, ein tropischer Garten mit Affen in den Bäumen, eine Poolbar mit Swahili-Küche und ein eigener Fußweg zum Diani Beach. Empfangen wirst du von Amigo, Zoro und Cookie.</p>
 <p lang="en">White Swahili-style houses, a tropical garden with monkeys in the trees, a pool bar with Swahili cooking and a private footpath to Diani Beach. Amigo, Zoro and Cookie will be there to greet you.</p>
 <div class="acts">
 <a class="btn solid" href="#buchen"><span lang="de">Verfügbarkeit prüfen</span><span lang="en">Check availability</span></a>
-<a class="btn" href="#apartments"><span lang="de">Apartments ansehen</span><span lang="en">See the apartments</span></a>
+<a class="btn light" href="#apartments"><span lang="de">Apartments ansehen</span><span lang="en">See the apartments</span></a>
 </div>
-</div>
-<div class="art"><img src="img/hero.webp" alt="Wayside Beach: weiße Apartmenthäuser um den Pool / white apartment houses around the pool" width="1280" height="774"></div>
-</div>
+</div></div>
+<a class="scue" href="#stage" aria-label="Weiter / scroll"><span></span></a>
+</header>
+<div class="band dogs"><div class="in">
 <div class="stage" id="stage" aria-hidden="true"></div>
 <div class="facts" id="facts">
 <div><strong>8,9</strong><span lang="de">Booking.com, 89 Bewertungen</span><span lang="en">Booking.com, 89 reviews</span></div>
@@ -317,7 +335,7 @@ html{scroll-behavior:auto}
 <div><strong>8</strong><span lang="de">Apartments, 1 bis 3 Schlafzimmer</span><span lang="en">apartments, 1 to 3 bedrooms</span></div>
 <div><strong>9,4</strong><span lang="de">Note fürs Personal</span><span lang="en">score for the staff</span></div>
 </div>
-</div></header>
+</div></div>
 
 <section class="band navy" id="willkommen"><div class="in wel">
 <div>
@@ -541,7 +559,7 @@ addEventListener('resize',layout);
 const L=()=>document.body.classList.contains('en')?'en':'de';
 const T=(de,en)=>L()=='de'?de:en;
 const G={
-anlage:{de:'Die Anlage',en:'The grounds',img:['hero','anlage-2','anlage-3','pool-blumen','pool-bougainvillea','terrasse-eg','pool-luft','pool-oben','pool-tag','pool-blick','pool-2','pool-ta','garten','eingang','nacht']},
+anlage:{de:'Die Anlage',en:'The grounds',img:['hero-m','anlage-2','anlage-3','pool-blumen','pool-bougainvillea','terrasse-eg','pool-luft','pool-oben','pool-tag','pool-blick','pool-2','pool-ta','garten','eingang','nacht']},
 innen:{de:'Innenräume',en:'Interiors',img:['in-wohnen-1','in-wohnen-2','in-wohnen-3','in-sitz','in-sitz-2','in-essen','in-kueche','in-schlaf-1','in-schlaf-2','in-schlaf-4','in-wohnen-4','in-wohnen-5','in-wohnen-6','balkon-1','balkon-2','balkon-3','balkon-4']}};
 const APTS=[
 {k:'maisonette',img:'apt-maisonette',rate:91,max:2,de:{t:'Maisonette',g:'75 m² · bis 2 Gäste',l:['Zwei Ebenen, Doppelbett oben','Balkon über dem Pool','Küche und Sitzecke unten']},en:{t:'Maisonette',g:'75 m² · up to 2 guests',l:['Split level, double bed upstairs','Balcony over the pool','Kitchen and lounge downstairs']}},
@@ -553,7 +571,7 @@ en:[['Lagoon pool','with a shallow kids’ area and loungers'],['Pool bar','Swah
 const TH=[['Personal','Staff',9.4],['Komfort','Comfort',9.2],['Sauberkeit','Cleanliness',9.1],['Lage','Location',9.1]];
 const STRIP=[['anlage',4],['innen',1],['anlage',7],['innen',8],['anlage',2],['innen',14]];
 const CRED=[
-['hero, anlage-2, anlage-3, pool-blumen, pool-bougainvillea, terrasse-eg, pool-luft, pool-oben, pool-tag, pool-blick, pool-2, garten, eingang','Booking.com-Inserat Wayside Beach Apartments','Booking.com listing, Wayside Beach Apartments'],
+['hero-xl, hero-m, anlage-2, anlage-3, pool-blumen, pool-bougainvillea, terrasse-eg, pool-luft, pool-oben, pool-tag, pool-blick, pool-2, garten, eingang','Booking.com-Inserat Wayside Beach Apartments','Booking.com listing, Wayside Beach Apartments'],
 ['in-*, balkon-1 bis 4','Booking.com-Inserat Wayside Beach Apartments','Booking.com listing, Wayside Beach Apartments'],
 ['weg-strand, pool-ta, strand, essen','Tripadvisor, Gästefotos (vor Livegang ersetzen oder freigeben lassen)','Tripadvisor guest photos (replace or clear before launch)'],
 ['apt-*, cocktail, nacht','Instagram @wayside_beach (Bildschirmaufnahmen, Originale anfordern)','Instagram @wayside_beach (screen captures, request originals)'],
